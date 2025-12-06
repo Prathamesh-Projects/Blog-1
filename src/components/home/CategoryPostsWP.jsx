@@ -2,8 +2,7 @@
 import React, { useEffect, useState } from "react";
 import RecentPosts from "./RecentPosts"; // reuse your grid/card UI
 import { WP_API, FALLBACK_IMG } from "@/config/wp";
-
-const stripHtml = (html) => (html ? html.replace(/<[^>]*>?/gm, "") : "");
+import { extractFirstImageSrc } from "@/lib/utils";
 
 export default function CategoryPostsWP({ categoryId, title, limit = 4 }) {
   const [items, setItems] = useState([]);
@@ -15,8 +14,10 @@ export default function CategoryPostsWP({ categoryId, title, limit = 4 }) {
       .then((r) => r.json())
       .then((data) => {
         const mapped = (Array.isArray(data) ? data : []).map((p) => {
-          const image =
-            p?._embedded?.["wp:featuredmedia"]?.[0]?.source_url || FALLBACK_IMG;
+          const embeddedImage =
+            p?._embedded?.["wp:featuredmedia"]?.[0]?.source_url || null;
+          const bodyImage = extractFirstImageSrc(p?.content?.rendered);
+          const image = bodyImage || embeddedImage || FALLBACK_IMG;
 
           return {
             id: p.id,

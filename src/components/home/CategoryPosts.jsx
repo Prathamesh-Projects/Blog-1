@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const WP_API = "https://moccasin-ostrich-906220.hostingersite.com/wp-json/wp/v2";
+const WP_API = "https://pankhnave.in/wp-json/wp/v2";
 
 const CategoryPosts = ({ categoryId, title, limit = 5 }) => {
   const [posts, setPosts] = useState([]);

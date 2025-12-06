@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
-/* index.css */
-@import url("https://yourwordpresssite.com/wp-includes/css/dist/block-library/style.min.css");
+/* WordPress Content Styling - Preserve inline styles and formatting */
+/* Note: Inline styles from WordPress have the highest CSS specificity and will naturally override other styles */
 
 
 
@@ -140,4 +140,259 @@ body {
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(20px);
   }
+}
+
+/* WordPress Content Styling - Preserve all formatting from WordPress */
+.wp-content {
+  line-height: 1.8;
+  word-wrap: break-word;
+  font-size: 1.125rem;
+}
+
+/* WordPress Title Styling - Preserve formatting */
+.wp-title {
+  /* Base styles, but WordPress inline styles will override */
+}
+
+.wp-title *[style] {
+  /* Preserve all inline styles in titles - inline styles have highest specificity */
+}
+
+/* Ensure inline styles from WordPress are not overridden */
+/* Inline styles have the highest CSS specificity, but we need to prevent Tailwind from resetting them */
+.wp-content *[style] {
+  /* Preserve all inline styles - don't let Tailwind reset them */
+  /* Inline styles will naturally override other CSS */
+}
+
+/* Base typography styles for WordPress content (without prose class) */
+.wp-content p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  color: #374151; /* Default color, but inline styles will override */
+}
+
+.wp-content h1,
+.wp-content h2,
+.wp-content h3,
+.wp-content h4,
+.wp-content h5,
+.wp-content h6 {
+  margin-top: 2em;
+  margin-bottom: 1em;
+  font-weight: 600;
+  color: #111827; /* Default color, but inline styles will override */
+}
+
+.wp-content h1 { font-size: 2.25em; }
+.wp-content h2 { font-size: 1.875em; }
+.wp-content h3 { font-size: 1.5em; }
+.wp-content h4 { font-size: 1.25em; }
+.wp-content h5 { font-size: 1.125em; }
+.wp-content h6 { font-size: 1em; }
+
+.wp-content a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.wp-content strong,
+.wp-content b {
+  font-weight: 600;
+}
+
+.wp-content em,
+.wp-content i {
+  font-style: italic;
+}
+
+/* Preserve WordPress block editor styles */
+.wp-content .wp-block-group,
+.wp-content .wp-block-columns,
+.wp-content .wp-block-column,
+.wp-content .wp-block-image,
+.wp-content .wp-block-quote,
+.wp-content .wp-block-pullquote,
+.wp-content .wp-block-table,
+.wp-content .wp-block-list {
+  /* WordPress blocks should maintain their styles */
+  margin: 1.5em 0;
+}
+
+/* Ensure images from WordPress are responsive */
+.wp-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+/* Preserve WordPress table styles */
+.wp-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+}
+
+.wp-content table td,
+.wp-content table th {
+  padding: 0.75em;
+  border: 1px solid #e5e7eb;
+}
+
+/* Preserve WordPress list styles */
+.wp-content ul,
+.wp-content ol {
+  margin: 1.5em 0;
+  padding-left: 2em;
+}
+
+/* Preserve WordPress blockquote styles */
+.wp-content blockquote {
+  border-left: 4px solid #3b82f6;
+  padding-left: 1.5em;
+  margin: 1.5em 0;
+  font-style: italic;
+  color: #6b7280;
+}
+
+/* Ensure WordPress formatting classes work */
+/* WordPress Gutenberg uses CSS custom properties for colors */
+.wp-content .has-text-color,
+.wp-content .has-background,
+.wp-content .has-large-font-size,
+.wp-content .has-small-font-size {
+  /* Preserve WordPress utility classes */
+}
+
+/* WordPress color classes use CSS variables - ensure they work */
+.wp-content .has-text-color {
+  color: var(--wp--preset--color--various, inherit) !important;
+}
+
+/* Handle specific WordPress color classes if they exist */
+.wp-content [class*="has-"][class*="-color"] {
+  /* WordPress color utility classes */
+}
+
+/* Critical: Ensure inline styles from WordPress always take precedence */
+/* This prevents any CSS framework from overriding WordPress formatting */
+.wp-content [style],
+.wp-title [style] {
+  /* Inline styles have the highest specificity, but we ensure they're not reset */
+  /* Remove any potential CSS resets that might interfere */
+}
+
+/* CRITICAL: Preserve WordPress inline color styles */
+/* Inline styles have highest specificity and should work automatically */
+/* These rules ensure no other CSS interferes with inline styles */
+.wp-content [style*="color"] {
+  /* Inline styles will naturally override any CSS rules */
+  /* No CSS rule can override an inline style attribute */
+}
+
+/* Ensure nested elements with colors also work */
+.wp-content [style*="color"] *[style*="color"] {
+  /* Nested colored elements */
+}
+
+/* Handle all HTML elements that might have WordPress color styles */
+.wp-content span[style*="color"],
+.wp-content p[style*="color"],
+.wp-content div[style*="color"],
+.wp-content h1[style*="color"],
+.wp-content h2[style*="color"],
+.wp-content h3[style*="color"],
+.wp-content h4[style*="color"],
+.wp-content h5[style*="color"],
+.wp-content h6[style*="color"],
+.wp-content strong[style*="color"],
+.wp-content em[style*="color"],
+.wp-content b[style*="color"],
+.wp-content i[style*="color"],
+.wp-content u[style*="color"],
+.wp-content a[style*="color"],
+.wp-content li[style*="color"],
+.wp-content td[style*="color"],
+.wp-content th[style*="color"],
+.wp-content mark[style*="color"],
+.wp-content code[style*="color"],
+.wp-content pre[style*="color"] {
+  /* These elements with inline color styles should display their colors */
+  /* Inline styles have highest specificity - they will work automatically */
+}
+
+/* WordPress color utility classes with CSS custom properties */
+.wp-content .has-text-color {
+  color: var(--wp--preset--color--various, var(--wp--custom--color, inherit)) !important;
+}
+
+.wp-content [class*="has-"][class*="-color"] {
+  /* Handle WordPress color classes like has-red-color, has-blue-color, etc. */
+  color: var(--wp--preset--color--various, inherit) !important;
+}
+
+.wp-content .has-background {
+  background-color: var(--wp--preset--color--various, var(--wp--custom--color, transparent)) !important;
+}
+
+.wp-content [class*="has-"][class*="-background"] {
+  background-color: var(--wp--preset--color--various, transparent) !important;
+}
+
+/* Ensure inline background styles work */
+.wp-content [style*="background"],
+.wp-content [style*="background-color"] {
+  /* Inline background styles should work automatically */
+}
+
+/* Force inline color and background styles to be applied */
+/* These rules ensure inline styles are not overridden */
+.wp-content [style*="color"] {
+  /* Inline color styles should work automatically */
+  /* But we ensure no other CSS interferes */
+}
+
+.wp-content [style*="background"] {
+  /* Inline background styles should work automatically */
+}
+
+/* Override any Tailwind or other CSS that might interfere */
+.wp-content * {
+  /* Ensure inline styles take precedence */
+}
+
+/* Specific rules for common WordPress color patterns */
+.wp-content span[style*="color"],
+.wp-content p[style*="color"],
+.wp-content div[style*="color"],
+.wp-content strong[style*="color"],
+.wp-content em[style*="color"],
+.wp-content mark[style*="color"] {
+  /* These elements with inline colors should display them */
+}
+
+.wp-content span[style*="background"],
+.wp-content p[style*="background"],
+.wp-content div[style*="background"],
+.wp-content mark[style*="background"] {
+  /* These elements with inline backgrounds should display them */
+}
+
+/* Preserve WordPress font styling */
+.wp-content [style*="font-size"],
+.wp-content [style*="font-family"],
+.wp-content [style*="font-weight"],
+.wp-content [style*="font-style"] {
+  /* WordPress font styles should always show */
+}
+
+/* Preserve WordPress text alignment */
+.wp-content [style*="text-align"] {
+  /* WordPress text alignment should always show */
+}
+
+/* Preserve WordPress spacing */
+.wp-content [style*="margin"],
+.wp-content [style*="padding"] {
+  /* WordPress spacing should always show */
 }

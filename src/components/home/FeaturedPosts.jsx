@@ -4,10 +4,10 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Star, Clock, Eye } from 'lucide-react';
 
-const FEATURED_CATEGORY_ID = 11; // WordPress Featured category ID
+const FEATURED_CATEGORY_ID = 6; // WordPress Featured category ID
 
 const FeaturedPosts = ({ posts }) => {
-  // Filter only posts that have category 11
+  // Filter only posts that have category 6
   const featuredPosts = posts.filter(
     (post) => post.categories && post.categories.includes(FEATURED_CATEGORY_ID)
   );

@@ -54,8 +54,8 @@ const HomePage = () => {
 
   const categoriesData = [
     {
-       id: 6,
-       wpId: 6,
+       id: 9,
+       wpId: 9,
        title: "Marathi News",
        description: "Politics, governance, and important state & national updates",
        icon: "📰",
@@ -64,8 +64,8 @@ const HomePage = () => {
     },
 
     {
-      id: 2,
-      wpId: 2,
+      id: 7,
+      wpId: 7,
       title: "Finance & Economy",
       description: "Economic Survey, Budget, Financial Markets",
       icon: "📈",
@@ -73,8 +73,8 @@ const HomePage = () => {
       color: "from-green-500 to-green-600"
     },
     {
-      id: 3,
-      wpId: 3,
+      id: 4,
+      wpId: 4,
       title: "Education",
       description: "Exam tips, study resources, career guidance, and student updates",
       icon: "📚",
@@ -83,8 +83,8 @@ const HomePage = () => {
     },
 
     {
-      id: 5,
-      wpId: 5,
+      id: 2,
+      wpId: 2,
       title: "AI & Technology",
       description: "Latest Developments, Space, IT",
       icon: "🔬",
@@ -92,8 +92,8 @@ const HomePage = () => {
       color: "from-purple-500 to-purple-600"
     },
     { 
-      id: 4,
-      wpId: 4,
+      id: 10,
+      wpId: 10,
       title: "Poems & Stories",
       description: "Marathi poems, short stories, inspirational tales, and literature",
       icon: "📖",
@@ -111,8 +111,8 @@ const HomePage = () => {
       color: "from-red-500 to-red-600"
     },
     {
-      id: 7,
-      wpId: 7,
+      id: 3,
+      wpId: 3,
       title: "Current Affairs",
       description: "Foreign Policy, Global Issues",
       icon: "🌍",
@@ -120,8 +120,8 @@ const HomePage = () => {
       color: "from-indigo-500 to-indigo-600"
     },
     {
-      id: 9,
-      wpId: 9,
+      id: 5,
+      wpId: 5,
       title: "Ethics & Integrity",
       description: "Case Studies, Moral Philosophy",
       icon: "⚖️",

@@ -4,7 +4,7 @@ const WordPressPosts = () => {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
-    fetch("https://moccasin-ostrich-906220.hostingersite.com/wp-json/wp/v2/posts")
+    fetch("https://pankhnave.in/wp-json/wp/v2/posts")
       .then((res) => res.json())
       .then((data) => setPosts(data))
       .catch((err) => console.error("Error fetching posts:", err));

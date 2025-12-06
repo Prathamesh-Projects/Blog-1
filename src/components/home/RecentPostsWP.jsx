@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import RecentPosts from "./RecentPosts";
 import { WP_API, FALLBACK_IMG } from "@/config/wp";
-
-const stripHtml = (html) => (html ? html.replace(/<[^>]*>?/gm, "") : "");
+import { extractFirstImageSrc } from "@/lib/utils";
 
 export default function RecentPostsWP({ limit = 6 }) {
   const [items, setItems] = useState([]);
@@ -16,8 +15,10 @@ export default function RecentPostsWP({ limit = 6 }) {
         const mapped = (Array.isArray(data) ? data : []).map((p) => {
           const catName =
             p?._embedded?.["wp:term"]?.[0]?.[0]?.name || "Uncategorized";
-          const image =
-            p?._embedded?.["wp:featuredmedia"]?.[0]?.source_url || FALLBACK_IMG;
+          const embeddedImage =
+            p?._embedded?.["wp:featuredmedia"]?.[0]?.source_url || null;
+          const bodyImage = extractFirstImageSrc(p?.content?.rendered);
+          const image = bodyImage || embeddedImage || FALLBACK_IMG;
 
           return {
             id: p.id,
